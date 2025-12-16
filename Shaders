@@ -1,0 +1,28 @@
+-- [[ CONFIGURAÇÃO DE FILTRO DE CORES DE CALOR E SATURAÇÃO ]] --
+
+local Lighting = game:GetService("Lighting")
+
+-- 1. Encontra ou Cria o Efeito de Correção de Cores
+local colorCorrection = Lighting:FindFirstChildOfClass("ColorCorrectionEffect")
+if not colorCorrection then
+    colorCorrection = Instance.new("ColorCorrectionEffect")
+    colorCorrection.Parent = Lighting
+end
+
+-- === AJUSTES DE COR E SATURAÇÃO ===
+
+-- Saturação: Aumenta a vivacidade de todas as cores. (Alto: 0.5)
+colorCorrection.Saturation = 1.50
+
+-- Tonalidade (TintColor): Aplica um filtro de cor quente (Laranja/Amarelo-Quente)
+-- Cor: RGB(255, 200, 150) - Um laranja suave e quente.
+colorCorrection.TintColor = Color3.fromRGB(255, 200, 150) 
+
+-- Contraste: Aumenta a diferença entre luzes e sombras para dar mais dramaticidade
+colorCorrection.Contrast = 0.2 
+
+-- Brilho (Brightness): Ajusta o brilho geral (opcional, pode deixar 0 para não alterar)
+colorCorrection.Brightness = 0.2
+
+
+print("🔥 Filtro de Cores de Calor e Saturação Ativado!")
